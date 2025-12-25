@@ -11,7 +11,7 @@ import { NgStyle } from "@angular/common";
   styleUrl: './stations.component.scss'
 })
 export class StationsComponent {
-  fontSize ='3rem';
+  fontSize ='1.9rem';
   stationWidth=this.getCalculatedStationWidth(this.fontSize);
   followingStationWidth = this.getCalculatedFollowingStationWidth(this.fontSize);
   constructor(
@@ -40,11 +40,11 @@ export class StationsComponent {
     var fontRemInNumber = parseFloat(fontSizeInRem.replace('rem',''));
     var factualFontSize = fontRemInNumber * 16;
     return String(3.5*factualFontSize+2)+'px';
-  }
+}
   getCalculatedFollowingStationWidth(fontSizeInRem:string) : string{
     var fontRemInNumber = parseFloat(fontSizeInRem.replace('rem',''));
     var factualFontSize = fontRemInNumber * 16;
     return String(2*(3.5*factualFontSize+2))+'px';
-  }
+}
 
 }
