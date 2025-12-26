@@ -46,7 +46,8 @@
   
   // Lista 1: Dla SVG1 (Prawa strona, gęste kółka co 15px)
   $pos-dense: 30, 50, 70, 90, 110, 130; 
-
+  $pos-dense2: 26, 46, 66, 86; 
+  $pos-dense3: 28, 48, 68, 88; 
   // Lista 2: Dla SVG2 i SVG3 (Standardowy skok co 20px)
   $pos-standard: 30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200;
 
@@ -54,8 +55,8 @@
 
   // Generuje reguły dla pojedynczych kółek (klasy .c-30, .c-45...)
   @include generate-visibility-rules('c-', $pos-dense);
-  @include generate-visibility-rules('c-', $pos-standard);
-
+  // @include generate-visibility-rules('c-', $pos-standard);
+  @include generate-visibility-rules('c-', $pos-dense3);
   // Generuje reguły dla par kółek (klasy .pair-40, .pair-60...)
   @include generate-visibility-rules('pair-', $pos-standard);
 }
