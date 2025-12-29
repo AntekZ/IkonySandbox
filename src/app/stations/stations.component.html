@@ -16,69 +16,17 @@
     </div>
     <div class="station-container" [ngStyle]="{'width':stationWidth}">
         <div class="mat-icon-arrow">
-            <!-- <mat-icon svgIcon="arrow-full-blue-doted" [ngStyle]="{'height':'35px','width':stationWidth}"></mat-icon> -->
-             <svg width="100%" height="35" xmlns="http://www.w3.org/2000/svg" style="overflow: visible">
-  <rect width="100%" height="35" fill="#e0141c"
-    style="clip-path: polygon(
-      6px 17.5px,
-      0px 5px,
-      calc(48%) 5px,
-      calc(48%) 30px,
-      0px 30px
-    );"
-  />
-
-  <svg x="50%" y="0" overflow="visible">
-    
-    @for (pos of leftDotsFromEdge; track pos) {
-      <circle 
-        [attr.cx]="pos" 
-        cy="17.5" 
-        r="5" 
-        fill="#e0141c" 
-        [class]="'c-' + pos" 
-      />
-    }
-
-    <circle cx="0" cy="17.5" r="15.5" fill="#e0141c" />
-    <circle cx="0" cy="17.5" r="11.5" fill="white" />
-    <circle cx="0" cy="17.5" r="7.5" fill="#e0141c" />
-  </svg>
-</svg>
+            <!-- <mat-icon svgIcon="arrow-full  -blue-doted" [ngStyle]="{'height':'35px','width':stationWidth}"></mat-icon> -->
+           <app-arrow-rightcut-doted
+            [dots] ="DotsFromEdge">
+           </app-arrow-rightcut-doted>
         </div>
     </div>
     <div class="station-container" [ngStyle]="{'width':followingStationWidth}">
         <div class="mat-icon-arrow">
-
-            <svg width="100%" height="35" xmlns="http://www.w3.org/2000/svg" style="overflow: visible">
-  <rect width="100%" height="35" fill="white" />
-
-  <svg x="50%" y="0" overflow="visible">
-    
-    @for (pos of alignedDots; track pos) {
-      <circle 
-        [attr.cx]="-pos" 
-        cy="17.5" 
-        r="5" 
-        fill="#e0141c" 
-      />
-    }
-
-    @for (pos of alignedDots; track pos) {
-      <circle 
-        [attr.cx]="pos" 
-        cy="17.5" 
-        r="5" 
-        fill="#e0141c" 
-      />
-    }
-
-    <circle cx="0" cy="17.5" r="15.5" fill="#e0141c" />
-    <circle cx="0" cy="17.5" r="11.5" fill="white" />
-    <circle cx="0" cy="17.5" r="7.5" fill="#e0141c" />
-  </svg>
-</svg>
-
+        <arrow-rightcut-blue-doted-both
+            [dots]="alignedDots">
+        </arrow-rightcut-blue-doted-both>
     </div>
     </div>
     <div class="station-container" [ngStyle]="{'width':stationWidth}">
@@ -86,7 +34,7 @@
             <svg width="100%" height="35" xmlns="http://www.w3.org/2000/svg" style="overflow: visible">
   <svg x="50%" y="0" overflow="visible">
     
-    @for (pos of leftDotsFromEdge; track pos) {
+    @for (pos of DotsFromEdge; track pos) {
       <circle 
         [attr.cx]="-pos" 
         cy="17.5" 

@@ -1,12 +1,14 @@
 import { Component, Input } from '@angular/core'; // Dodano Input
 import { MatIconRegistry, MatIcon } from "@angular/material/icon";
 import { DomSanitizer } from "@angular/platform-browser";
-import { NgStyle } from "@angular/common"; // NgFor niepotrzebny jeśli używasz @for
+import { NgStyle } from "@angular/common";
+import { ArrowRightcutDotedComponent } from "../shared/components/arrow-rightcut-doted.component"; // NgFor niepotrzebny jeśli używasz @for
+import { ArrowRightcutBlueDotedBothComponent } from '../shared/components/arrow-rightcut-blue-doted-both.component';
 
 @Component({
   selector: 'app-stations',
   standalone: true,
-  imports: [MatIcon, NgStyle],
+  imports: [MatIcon, NgStyle, ArrowRightcutDotedComponent, ArrowRightcutBlueDotedBothComponent],
   templateUrl: './stations.component.html',
   styleUrl: './stations.component.scss'
 })
@@ -14,6 +16,7 @@ export class StationsComponent {
   
   // Dzięki @Input rodzic może sterować wielkością: <app-stations fontSize="3rem">
   @Input() fontSize: string = '2rem';
+  
 
   // --- GETTERY (Liczą się na bieżąco) ---
 
@@ -32,7 +35,7 @@ export class StationsComponent {
   ) {
     this.registerIcons();
   }
-  get leftDotsFromEdge(): number[] {
+  get DotsFromEdge(): number[] {
   // 1. Przeliczenie wielkości fontu na px
   const remValue = this.fontSize ? parseFloat(this.fontSize.toString().replace('rem', '')) : 2;
   const pxFontSize = remValue * 16;

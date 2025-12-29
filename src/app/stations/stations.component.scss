@@ -11,52 +11,52 @@
     display: flex;
     flex-direction: row;
 }
-.station-container {
-  // 1. Aktywacja Container Queries
-  container-type: inline-size;
-  container-name: station;
+// .station-container {
+//   // 1. Aktywacja Container Queries
+//   container-type: inline-size;
+//   container-name: station;
 
-  // 2. Centrowanie i ukrywanie nadmiaru
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+//   // 2. Centrowanie i ukrywanie nadmiaru
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   overflow: hidden;
 
-  // --- KONFIGURACJA ---
-  $dot-radius: 5px; // Promień kółka (musi pasować do r="5" w SVG)
+//   // --- KONFIGURACJA ---
+//   $dot-radius: 5px; // Promień kółka (musi pasować do r="5" w SVG)
 
-  // Mixin generujący breakpointy
-  // $prefix: początek nazwy klasy (np. 'c-' lub 'pair-')
-  // $positions: lista odległości od środka (wartości bezwzględne)
-  @mixin generate-visibility-rules($prefix, $positions) {
-    @each $pos in $positions {
-      // Wzór: 2 * (odległość + promień)
-      // Odejmujemy 1px, bo reguła to max-width (działa "do" tej wartości)
-      $breakpoint: (2 * ($pos + $dot-radius)) - 1px;
+//   // Mixin generujący breakpointy
+//   // $prefix: początek nazwy klasy (np. 'c-' lub 'pair-')
+//   // $positions: lista odległości od środka (wartości bezwzględne)
+//   @mixin generate-visibility-rules($prefix, $positions) {
+//     @each $pos in $positions {
+//       // Wzór: 2 * (odległość + promień)
+//       // Odejmujemy 1px, bo reguła to max-width (działa "do" tej wartości)
+//       $breakpoint: (2 * ($pos + $dot-radius)) - 1px;
 
-      @container station (max-width: #{$breakpoint}) {
-        ::ng-deep .#{$prefix}#{$pos} {
-          display: none;
-        }
-      }
-    }
-  }
+//       @container station (max-width: #{$breakpoint}) {
+//         ::ng-deep .#{$prefix}#{$pos} {
+//           display: none;
+//         }
+//       }
+//     }
+//   }
 
-  // --- ZMIENNE DO EDYCJI ---
+//   // --- ZMIENNE DO EDYCJI ---
   
-  // Lista 1: Dla SVG1 (Prawa strona, gęste kółka co 15px)
-  $pos-dense: 30, 50, 70, 90, 110, 130; 
-  $pos-dense2: 26, 46, 66, 86; 
-  $pos-dense3: 28, 48, 68, 88; 
-  // Lista 2: Dla SVG2 i SVG3 (Standardowy skok co 20px)
-  $pos-standard: 30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200;
+//   // Lista 1: Dla SVG1 (Prawa strona, gęste kółka co 15px)
+//   $pos-dense: 30, 50, 70, 90, 110, 130; 
+//   $pos-dense2: 26, 46, 66, 86; 
+//   $pos-dense3: 28, 48, 68, 88; 
+//   // Lista 2: Dla SVG2 i SVG3 (Standardowy skok co 20px)
+//   $pos-standard: 30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200;
 
-  // --- GENEROWANIE REGUŁ ---
+//   // --- GENEROWANIE REGUŁ ---
 
-  // Generuje reguły dla pojedynczych kółek (klasy .c-30, .c-45...)
-  @include generate-visibility-rules('c-', $pos-dense);
-  // @include generate-visibility-rules('c-', $pos-standard);
-  @include generate-visibility-rules('c-', $pos-dense3);
-  // Generuje reguły dla par kółek (klasy .pair-40, .pair-60...)
-  @include generate-visibility-rules('pair-', $pos-standard);
-}
+//   // Generuje reguły dla pojedynczych kółek (klasy .c-30, .c-45...)
+//   @include generate-visibility-rules('c-', $pos-dense);
+//   // @include generate-visibility-rules('c-', $pos-standard);
+//   @include generate-visibility-rules('c-', $pos-dense3);
+//   // Generuje reguły dla par kółek (klasy .pair-40, .pair-60...)
+//   @include generate-visibility-rules('pair-', $pos-standard);
+// }
